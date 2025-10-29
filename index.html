@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaxsiy Budjet Hisoblagich</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #06ffa5;
+            --danger-color: #ff006e;
+            --warning-color: #ffbe0b;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7ff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .income-icon {
+            background-color: rgba(6, 255, 165, 0.2);
+            color: var(--success-color);
+        }
+
+        .expense-icon {
+            background-color: rgba(255, 0, 110, 0.2);
+            color: var(--danger-color);
+        }
+
+        .balance-icon {
+            background-color: rgba(67, 97, 238, 0.2);
+            color: var(--primary-color);
+        }
+
+        .card-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .income-value {
+            color: var(--success-color);
+        }
+
+        .expense-value {
+            color: var(--danger-color);
+        }
+
+        .balance-value {
+            color: var(--primary-color);
+        }
+
+        .input-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .input-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #d5004f;
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+
+        .transactions-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .transaction-list {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+        }
+
+        .transaction-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-description {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .transaction-date {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+        }
+
+        .income-amount {
+            color: var(--success-color);
+        }
+
+        .expense-amount {
+            color: var(--danger-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .clear-data {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--danger-color);
+        }
+
+        @media (max-width: 768px) {
+            .transactions-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .input-form {
+                flex-direction: column;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-wallet"></i> Shaxsiy Budjet Hisoblagich</h1>
+            <p>Daromad va xarajatlaringizni kuzatib, moliyaviy holatingizni nazorat qiling</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Jami Daromad</h3>
+                    <div class="card-icon income-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                </div>
+                <div class="card-value income-value" id="total-income">0 so'm</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Jami Xarajat</h3>
+                    <div class="card-icon expense-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                </div>
+                <div class="card-value expense-value" id="total-expense">0 so'm</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Balans</h3>
+                    <div class="card-icon balance-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                </div>
+                <div class="card-value balance-value" id="balance">0 so'm</div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <h2 class="section-title">Yangi Tranzaksiya Qo'shish</h2>
+            <form id="transaction-form" class="input-form">
+                <div class="form-group">
+                    <label for="description">Tavsif</label>
+                    <input type="text" id="description" class="form-control" placeholder="Masalan: Oylik maosh" required>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Miqdor (so'm)</label>
+                    <input type="number" id="amount" class="form-control" placeholder="Masalan: 1000000" required>
+                </div>
+                <div class="form-group">
+                    <label for="type">Tur</label>
+                    <select id="type" class="form-control" required>
+                        <option value="income">Daromad</option>
+                        <option value="expense">Xarajat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Sana</label>
+                    <input type="date" id="date" class="form-control" required>
+                </div>
+                <div class="form-group" style="display: flex; align-items: flex-end;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Qo'shish
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="transactions-section">
+            <div class="transaction-list">
+                <h2 class="section-title">Daromadlar</h2>
+                <div id="income-list">
+                    <div class="empty-state">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <p>Hali hech qanday daromad qo'shilmagan</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transaction-list">
+                <h2 class="section-title">Xarajatlar</h2>
+                <div id="expense-list">
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Hali hech qanday xarajat qo'shilmagan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clear-data">
+            <button id="clear-data" class="btn btn-danger">
+                <i class="fas fa-trash-alt"></i> Barcha ma'lumotlarni o'chirish
+            </button>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message"></span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementlarni olish
+            const transactionForm = document.getElementById('transaction-form');
+            const descriptionInput = document.getElementById('description');
+            const amountInput = document.getElementById('amount');
+            const typeSelect = document.getElementById('type');
+            const dateInput = document.getElementById('date');
+            const incomeList = document.getElementById('income-list');
+            const expenseList = document.getElementById('expense-list');
+            const totalIncomeElement = document.getElementById('total-income');
+            const totalExpenseElement = document.getElementById('total-expense');
+            const balanceElement = document.getElementById('balance');
+            const clearDataButton = document.getElementById('clear-data');
+            const notification = document.getElementById('notification');
+            const notificationMessage = document.getElementById('notification-message');
+
+            // Bugungi sanani inputga o'rnatish
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+
+            // LocalStorage'dan ma'lumotlarni yuklash
+            let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+
+            // Dastlabki render
+            renderTransactions();
+            updateSummary();
+
+            // Formni submit qilish
+            transactionForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const description = descriptionInput.value.trim();
+                const amount = parseFloat(amountInput.value);
+                const type = typeSelect.value;
+                const date = dateInput.value;
+
+                if (description && amount && date) {
+                    const transaction = {
+                        id: generateID(),
+                        description,
+                        amount,
+                        type,
+                        date
+                    };
+
+                    transactions.push(transaction);
+                    saveTransactions();
+                    renderTransactions();
+                    updateSummary();
+                    
+                    // Formni tozalash
+                    descriptionInput.value = '';
+                    amountInput.value = '';
+                    dateInput.value = today;
+                    
+                    // Bildirishnoma ko'rsatish
+                    showNotification('Tranzaksiya muvaffaqiyatli qo\'shildi!', 'success');
+                }
+            });
+
+            // Ma'lumotlarni o'chirish
+            clearDataButton.addEventListener('click', function() {
+                if (confirm('Barcha ma\'lumotlarni o\'chirmoqchimisiz? Bu amal qaytarib bo\'lmaydi.')) {
+                    transactions = [];
+                    saveTransactions();
+                    renderTransactions();
+                    updateSummary();
+                    showNotification('Barcha ma\'lumotlar o\'chirildi', 'success');
+                }
+            });
+
+            // Tranzaksiyalarni render qilish
+            function renderTransactions() {
+                // Daromadlar ro'yxatini tozalash
+                incomeList.innerHTML = '';
+                
+                // Xarajatlar ro'yxatini tozalash
+                expenseList.innerHTML = '';
+                
+                // Bo'sh holatlar
+                const incomeEmpty = document.createElement('div');
+                incomeEmpty.className = 'empty-state';
+                incomeEmpty.innerHTML = '<i class="fas fa-money-bill-wave"></i><p>Hali hech qanday daromad qo\'shilmagan</p>';
+                
+                const expenseEmpty = document.createElement('div');
+                expenseEmpty.className = 'empty-state';
+                expenseEmpty.innerHTML = '<i class="fas fa-shopping-cart"></i><p>Hali hech qanday xarajat qo\'shilmagan</p>';
+                
+                // Daromadlar va xarajatlarni ajratish
+                const incomeTransactions = transactions.filter(t => t.type === 'income');
+                const expenseTransactions = transactions.filter(t => t.type === 'expense');
+                
+                // Daromadlar ro'yxatini to'ldirish
+                if (incomeTransactions.length === 0) {
+                    incomeList.appendChild(incomeEmpty);
+                } else {
+                    incomeTransactions.forEach(transaction => {
+                        const item = createTransactionItem(transaction);
+                        incomeList.appendChild(item);
+                    });
+                }
+                
+                // Xarajatlar ro'yxatini to'ldirish
+                if (expenseTransactions.length === 0) {
+                    expenseList.appendChild(expenseEmpty);
+                } else {
+                    expenseTransactions.forEach(transaction => {
+                        const item = createTransactionItem(transaction);
+                        expenseList.appendChild(item);
+                    });
+                }
+            }
+
+            // Tranzaksiya elementini yaratish
+            function createTransactionItem(transaction) {
+                const item = document.createElement('div');
+                item.className = 'transaction-item';
+                item.dataset.id = transaction.id;
+                
+                const formattedDate = new Date(transaction.date).toLocaleDateString('uz-UZ', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                item.innerHTML = `
+                    <div class="transaction-info">
+                        <div class="transaction-description">${transaction.description}</div>
+                        <div class="transaction-date">${formattedDate}</div>
+                    </div>
+                    <div class="transaction-amount ${transaction.type}-amount">
+                        ${transaction.type === 'income' ? '+' : '-'}${formatCurrency(transaction.amount)}
+                    </div>
+                    <button class="btn btn-danger btn-sm delete-btn" data-id="${transaction.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                
+                // O'chirish tugmasi
+                const deleteBtn = item.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    deleteTransaction(id);
+                });
+                
+                return item;
+            }
+
+            // Tranzaksiyani o'chirish
+            function deleteTransaction(id) {
+                transactions = transactions.filter(t => t.id !== id);
+                saveTransactions();
+                renderTransactions();
+                updateSummary();
+                showNotification('Tranzaksiya o\'chirildi', 'success');
+            }
+
+            // Umumiy ma'lumotlarni yangilash
+            function updateSummary() {
+                const income = transactions
+                    .filter(t => t.type === 'income')
+                    .reduce((sum, t) => sum + t.amount, 0);
+                
+                const expense = transactions
+                    .filter(t => t.type === 'expense')
+                    .reduce((sum, t) => sum + t.amount, 0);
+                
+                const balance = income - expense;
+                
+                totalIncomeElement.textContent = formatCurrency(income);
+                totalExpenseElement.textContent = formatCurrency(expense);
+                balanceElement.textContent = formatCurrency(balance);
+                
+                // Balans rangini o'zgartirish
+                if (balance < 0) {
+                    balanceElement.style.color = 'var(--danger-color)';
+                } else {
+                    balanceElement.style.color = 'var(--primary-color)';
+                }
+            }
+
+            // LocalStorage'ga saqlash
+            function saveTransactions() {
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+            }
+
+            // Valyutani formatlash
+            function formatCurrency(amount) {
+                return new Intl.NumberFormat('uz-UZ', {
+                    style: 'currency',
+                    currency: 'UZS',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(amount);
+            }
+
+            // ID generatsiya qilish
+            function generateID() {
+                return Math.floor(Math.random() * 1000000000);
+            }
+
+            // Bildirishnoma ko'rsatish
+            function showNotification(message, type) {
+                notificationMessage.textContent = message;
+                notification.className = `notification ${type}`;
+                
+                // Ikonkani o'zgartirish
+                const icon = notification.querySelector('i');
+                if (type === 'success') {
+                    icon.className = 'fas fa-check-circle';
+                } else if (type === 'error') {
+                    icon.className = 'fas fa-exclamation-circle';
+                }
+                
+                // Bildirishnomani ko'rsatish
+                notification.classList.add('show');
+                
+                // 3 soniyadan yashirish
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
